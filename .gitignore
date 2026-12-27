@@ -1,0 +1,79 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Frontend/build artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs and temporary files
+logs/
+*.log
+*.log.*
+tmp/
+temp/
+*.tmp
+*.temp
+*.pid
+*.swp
+*.swo
+
+# Local databases and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.bak
+*.backup
+*.backup.*
+*.dump
+*.dump.*
+*.sql.gz
+
+# Generated data and caches
+uploads/
+generated/
+cache/
+caches/
+.cache/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+# Unwanted generated Markdown files
+*_generated.md
+*_output.md
+*_report.md
+*.generated.md
+*.tmp.md
+temp_*.md
+draft_*.md
+# Local project notes
+PROJECT_STATUS.md
+QUICKSTART.md

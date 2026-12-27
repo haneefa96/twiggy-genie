@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health/ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: MAX_REQUEST_SIZE_BYTES
+        value: "1048576"
+      - key: RLS_AUTH_ENABLED
+        value: "false"
+      - key: LLM_PROVIDER
+        value: "gemini"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: "gemini-3.5-flash-lite"
+      - key: SARVAM_API_KEY
+        sync: false
+
+  - type: web
+    name: twiggy-genie-mcp
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: RLS_AUTH_ENABLED
+        value: "false"
+    startCommand: python -m backend.mcp_server_v2 --port $PORT
